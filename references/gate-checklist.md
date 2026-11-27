@@ -49,6 +49,19 @@ Use this checklist before you name any agent. A goal passes the gate only when e
    - How will each output be checked before it is used?
    - Blocker if a high-risk step has no check.
 
+## Research before you recommend
+
+Search the web before you write any recommended option. Do not recommend from memory alone.
+
+- Search for live prices, dates, availability and rankings that match the goal.
+- Check at least two independent sources for every number in an option, and keep the check time.
+- Shape option A from the cheaper or safer live result, and shape option B from the richer or faster live result.
+- Name the source behind each option in one short phrase.
+- Mark an option as unverified when live data could not be found, and say what is missing.
+- Reuse a past choice only when the new research still supports it.
+
+For a trip, check flight sites and hotel pages for the exact dates before you recommend a city, a budget or a pace. For a purchase, check listings and reviews before you recommend a model or a price. For a launch, check venue pages and recent reports before you recommend a city or a format.
+
 ## How to ask with options
 
 For every missing item, give 2 recommended options plus 1 custom fill-in option. The user taps a recommended option or types a custom answer. Never ask a missing item with a bare open question.
@@ -67,6 +80,17 @@ Example shapes, adapt the values to the goal:
 - Booking rule. Option A is plan only, no booking and no payment. Option B is hold options for the user to confirm. Option C is type your own rule here.
 
 On Muse, present the 2 recommended options as tappable options, and add a line that invites the user to type a custom answer when neither fits. On another platform, list A, B and C in text, with C as the free text line.
+
+## Clickable gate interface
+
+When the platform supports an interactive widget, present the gate as one separate clickable interface.
+
+- One card per missing item, with the item question at the top.
+- Inside each card, option A and option B as tappable buttons, and option C as a button that opens a text input.
+- Pre-select option A for each item, so the user only changes what they disagree with.
+- One confirm button at the bottom, showing a short summary such as item numbers with the chosen letter and any custom text.
+- Ask the user to send that summary back in the chat, and treat it as the confirmed gate answer.
+- Keep the option wording identical to the plain text form, so the two forms never drift apart.
 
 ## How to use the result
 

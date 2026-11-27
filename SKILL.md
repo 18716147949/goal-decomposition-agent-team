@@ -42,13 +42,27 @@
 
 - Stop here when a gap is a blocker, and do not invent an agent to cover a goal you do not understand.
 
+## Ground the recommendations in research first
+
+- Do not invent a recommended option from memory alone, and do not guess a price, a date or a ranking.
+
+- Search the web before you offer any recommendation, and use live sources that match the goal, the dates and the budget.
+
+- Check at least two independent sources for every number you put in an option, such as a flight price, a hotel price, a ticket price or a market price, and keep the check time with it.
+
+- Use the research to shape the two recommended options, and name the source behind each option in one short phrase, such as checked against three flight sites on this date, or checked against recent listings for this city.
+
+- Mark an option as unverified when live data could not be found, and say what could not be found instead of filling it in with a plausible number.
+
+- Reuse a past choice only when the new research still supports it, and say so when the research points the other way.
+
 ## Ask with options
 
 - Ask for the missing pieces with options, never with a bare open question.
 
 - Give two recommended options plus one custom option for every missing item, and keep that shape for every item.
 
-- Write the first recommended option as the safer or cheaper choice, and write the second recommended option as the richer or faster choice, and say in one short phrase why each one fits.
+- Write the first recommended option as the safer or cheaper choice, and write the second recommended option as the richer or faster choice, and say in one short phrase why each one fits, with the research behind it.
 
 - Write the custom option as an invitation to type an answer, such as type your own answer here, and do not fill it in for the user.
 
@@ -61,6 +75,22 @@
 - Do not offer more than two recommended options per item, and do not offer a vague option such as anything is fine.
 
 - Do not ask a second round for the same item when the user already tapped an option or typed a custom answer.
+
+## Present the gate as a clickable interface
+
+- When the platform supports an interactive widget, present the gate as one separate clickable interface instead of a plain text list.
+
+- Build one card per missing item, and put the two recommended options and the custom option inside that card.
+
+- Make each recommended option a tappable button, and make the custom option open a text input where the user types an answer.
+
+- Pre-select the safer or cheaper recommended option for each item, so the user only changes the items they disagree with.
+
+- Put one confirm button at the bottom, and make it show a short summary the user can send back, such as item numbers with the chosen letter and any custom text.
+
+- Ask the user to send that summary back in the chat, and treat that summary as the confirmed answer for the gate.
+
+- Fall back to a plain text list with the same A, B and C shape when the platform has no widget support, and keep the option wording identical in both forms.
 
 ## Ask for the missing pieces once
 

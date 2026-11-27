@@ -1,5 +1,6 @@
-name: "goal_decomposition_agent_team"
+name: "goal-decomposition-agent-team"
 title: "群流"
-description: "群流. Use only when the user says 群流. Turn one overall goal into a gated multi-agent plan: run a 9-item gatekeeper check first, ground each recommendation in live web research before offering it, present the gate as a separate clickable interface with 2 recommended options plus 1 custom fill-in option per missing item, and only after the user confirms or says proceed with the stated assumptions split the goal into 2 to 5 named agents with roles, task briefs, handoffs and a coordinator, then verify each delivery against its brief."
+version: "2.1.1"
+description: "群流. Turns any goal into a gated multi-agent brief set across eight domain families (go, buy, study, make, build, run, audit, decide): a nine-row gate, V0-V3 research tiers so only live facts are searched, a split into 2-5 named agents, paste-ready briefs, three-line handoffs and an eleven-check verification table. Allocates roles by default and does not execute unless the user explicitly asks to run it."
 category: "Work and knowledge"
 include_in_prompt: false

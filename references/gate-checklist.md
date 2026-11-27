@@ -1,101 +1,112 @@
 # Gate checklist
 
-Use this checklist before you name any agent. A goal passes the gate only when every blocker below is answered or explicitly accepted as an assumption.
+Run this before naming any agent. A goal passes only when every blocker is answered or accepted as an assumption.
+
+## Output format
+
+Return exactly nine rows. A missing row means the gate was not run.
+
+```
+| # | Item | Answer | State | Basis |
+|---|------|--------|-------|-------|
+| 1 | goal | ... | given | user wording |
+| 2 | scope | ... | assumed | default: plan only, no commitment |
+```
+
+State is one of `given`, `assumed`, `blocked`. Basis is the user wording, the default you applied, or the file and line you read it from.
+
+Close with one cost line: `预计 N 轮 / M 个 agent / 约 K 分钟`.
 
 ## The nine checks
 
-1. Goal
-   - What is the user trying to achieve, in one sentence?
-   - What counts as done, and what does not count?
-   - Blocker if the goal is vague enough that two agents could aim at different things.
+1. **Goal**: what the user is achieving in one sentence, and what counts as done. Blocker when two agents could aim at different things.
+2. **Scope**: what is in and out, and what no agent may touch, spend, contact, publish or deploy. Blocker when an agent could expand the work unnoticed.
+3. **Inputs**: which facts, files, links, accounts, repos, drafts or preferences the work starts from, and who provides each. Blocker when an agent must guess a key fact.
+4. **Constraints**: limits such as language, region, date range, format, license, tech stack, quality bar or tools to avoid. Blocker when a limit changes which options are valid.
+5. **Deadline and pace**: hard date or preference, pace, and whether the user waits in chat or the work can run later. Blocker when timing changes a price, a slot, a delivery date or a decision window.
+6. **Resources and commitment**: the ceiling on any resource being spent — money, headcount, compute, quota, credits, storage — plus who pays, and which actions need approval. Blocker when a resource is constrained and its ceiling is unstated, or when a committing action is unnamed. Default to no spending and no external commitment.
+7. **Decision rights**: which decisions stay with the user, and who settles a disagreement between agents. Blocker when the committing choice is unnamed.
+8. **Output**: what each agent returns, in what format, where it lands, how long it is, and what it must include. Blocker when the user cannot tell a good output from a bad output.
+9. **Risks and verification**: what could go wrong, and how each output is checked before use. Blocker when a high-risk step has no check.
 
-2. Scope
-   - What is in scope, and what is explicitly out of scope?
-   - What should no agent touch, spend on, contact, or publish?
-   - Blocker if an agent could expand the work without the user noticing.
+## Ask in batches
 
-3. Inputs
-   - What facts, files, links, accounts, or preferences does the work start from?
-   - Where does each input come from, and who provides it?
-   - Blocker if an agent must guess a key fact to start.
+- One round only. Each item gets option A, the safer or cheaper choice, option B, the richer or faster choice, and the platform free-text field.
+- On WorkBuddy use the question tool: two options per question, no third option, at most four questions per call. Carry the rest into the next call with identical wording. A carried-over item is not a second ask.
+- On another platform, list A, B and C in text, with C written as type your own answer.
+- Never ask an item with a bare open question, never offer more than two recommended options, never offer anything is fine.
 
-4. Constraints
-   - What limits apply, such as language, region, date range, quality bar, or tools to avoid?
-   - What must the agents never do without asking first?
-   - Blocker if a limit would change which options are valid.
+## Option shapes
 
-5. Deadline and pace
-   - When is the result needed, and is there a hard date or only a preference?
-   - Does the work need to run in the background, or is the user waiting in the chat?
-   - Blocker if a date in the goal is missing and timing changes the answer, such as a price, a ticket, or a booking.
+Adapt the values, keep the shape. Pick the row set that matches the domain family from [domain playbooks](domains.md).
 
-6. Budget and payment
-   - Is there a spending limit, and what is the per-item limit?
-   - Who pays, and does any payment, booking, or order need user approval first?
-   - Blocker if money is involved and the approval rule is not stated. Default to no payment and no booking without approval.
+**Any family**
 
-7. Decision rights
-   - Which decisions stay with the user, and which can an agent make alone?
-   - Who decides when two agents disagree?
-   - Blocker if the final choice is not named.
+- Resource ceiling: A a number with the tradeoff it forces, B a larger number with what it buys, C type your own.
+- Commitment rule: A plan only, B prepare ready-to-submit, C type your own.
+- Output form: A one-page decision table, B full working file, C type your own.
+- Depth: A essentials only, B cover the edges too, C type your own.
 
-8. Output
-   - What should each agent return, in what format, and where should it land?
-   - How long should it be, and what must it include, such as sources, prices, or dates?
-   - Blocker if the user cannot tell a good output from a bad one.
+**go · 出行**
 
-9. Risks and verification
-   - What could go wrong, such as a wrong price, a dead link, or a message sent to the wrong person?
-   - How will each output be checked before it is used?
-   - Blocker if a high-risk step has no check.
+- Destination: A one base slow, B two bases classic, C type your own.
+- Route: A nearest hub direct, B cheapest with one transfer, C type your own.
+- Accommodation: A value tier with a nightly number, B comfort tier with a nightly number, C type your own.
 
-## Research before you recommend
+**buy · 采购**
 
-Search the web before you write any recommended option. Do not recommend from memory alone.
+- Shortlist rule: A three cheapest that meet the must-haves, B three best-scoring regardless of price, C type your own.
+- Cost basis: A first-year cost, B three-year total cost of ownership, C type your own.
+- Contract stance: A standard terms only, B accept custom terms and flag risk, C type your own.
 
-- Search for live prices, dates, availability and rankings that match the goal.
-- Check at least two independent sources for every number in an option, and keep the check time.
-- Shape option A from the cheaper or safer live result, and shape option B from the richer or faster live result.
-- Name the source behind each option in one short phrase.
-- Mark an option as unverified when live data could not be found, and say what is missing.
-- Reuse a past choice only when the new research still supports it.
+**study · 研究**
 
-For a trip, check flight sites and hotel pages for the exact dates before you recommend a city, a budget or a pace. For a purchase, check listings and reviews before you recommend a model or a price. For a launch, check venue pages and recent reports before you recommend a city or a format.
+- Depth: A decision-ready summary with sources, B full evidence file with counter-arguments, C type your own.
+- Source scope: A public sources only, B include paid reports the user supplies, C type your own.
+- Conclusion stance: A recommend one option, B lay out options without a pick, C type your own.
 
-## How to ask with options
+**make · 内容**
 
-For every missing item, give 2 recommended options plus 1 custom fill-in option. The user taps a recommended option or types a custom answer. Never ask a missing item with a bare open question.
+- Length: A short piece with a word count, B long-form with a word count, C type your own.
+- Voice: A match the reference the user gave, B neutral professional, C type your own.
+- Review rounds: A one revision pass, B two with a critic each time, C type your own.
 
-- Option A is the safer or cheaper recommended choice, with one short reason.
-- Option B is the richer or faster recommended choice, with one short reason.
-- Option C is a custom fill-in. Write it as type your own answer here, and leave it blank for the user.
+**build · 软件**
 
-Example shapes, adapt the values to the goal:
+- Scope: A minimum working version, B full feature set with tests, C type your own.
+- Stack: A match the existing project, B the user's preferred stack, C type your own.
+- Delivery gate: A local run only, B include tests and build script, C type your own.
 
-- Destination. Option A is one city, slow pace. Option B is two cities, classic route. Option C is type your own cities here.
-- Departure city. Option A is the nearest large airport. Option B is the cheapest airport nearby. Option C is type your own departure city here.
-- Budget. Option A is a value total with a stated number. Option B is a comfortable total with a stated number. Option C is type your own budget here.
-- Output. Option A is itinerary plus flight options only. Option B is itinerary plus flight plus hotel options. Option C is type your own output here.
-- Pace. Option A is slow, 1 to 2 stops a day. Option B is standard, 3 to 4 stops a day. Option C is type your own pace here.
-- Booking rule. Option A is plan only, no booking and no payment. Option B is hold options for the user to confirm. Option C is type your own rule here.
+**run · 执行**
 
-On Muse, present the 2 recommended options as tappable options, and add a line that invites the user to type a custom answer when neither fits. On another platform, list A, B and C in text, with C as the free text line.
+- Timing: A the nearest feasible date, B a later date with more lead time, C type your own.
+- Approval: A every external action waits for the user, B batch approval on a list, C type your own.
 
-## Clickable gate interface
+**audit · 核查**
 
-When the platform supports an interactive widget, present the gate as one separate clickable interface.
+- Coverage: A full pass, B sample with the rule stated, C type your own.
+- Threshold: A flag everything, B flag only items above a stated impact, C type your own.
 
-- One card per missing item, with the item question at the top.
-- Inside each card, option A and option B as tappable buttons, and option C as a button that opens a text input.
-- Pre-select option A for each item, so the user only changes what they disagree with.
-- One confirm button at the bottom, showing a short summary such as item numbers with the chosen letter and any custom text.
-- Ask the user to send that summary back in the chat, and treat it as the confirmed gate answer.
-- Keep the option wording identical to the plain text form, so the two forms never drift apart.
+**decide · 决策**
 
-## How to use the result
+- Frame: A two options head to head, B three options ranked, C type your own.
+- Reversibility: A prefer the reversible path, B accept a one-way door, C type your own.
 
-- Copy the unanswered items into one message to the user.
-- For each item, give 2 recommended options plus 1 custom fill-in option, as above.
-- Write the accepted options and custom answers down as assumptions, next to the goal.
-- Only after the user confirms, or says to proceed with the stated assumptions, move on to splitting the work into agents.
-- If the user changes the goal while answering, run the checklist again on the new wording before you plan.
+## After the answers
+
+- Write accepted answers into `01_gate.md` as assumptions, next to the goal.
+- Move on only when the user confirms, or says to proceed with the stated assumptions.
+- When the user changes the goal mid-way, do not rerun all nine. Use the change map below, keep the confirmed rows, and store the diff in `01_gate.md` as v1 to v2.
+
+## Change map
+
+| The user changes | Rerun these rows |
+|---|---|
+| Date, deadline or pace | 5, 8, 9 |
+| Resource ceiling or who pays | 6, 8, 9 |
+| Quantity, people, scope of objects | 1, 3, 6, 8 |
+| Subject, target or region | 2, 3, 5, 6, 8 |
+| Scope, such as add a deliverable | 2, 6, 7, 9 |
+| Commitment rule, such as may it publish | 6, 7, 9 |
+| Domain family, such as plan becomes build | 2, 3, 5, 6, 7, 8, 9 |
+| Anything unclear | all nine |

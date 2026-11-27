@@ -1,5 +1,5 @@
 name: "goal_decomposition_agent_team"
-title: "Plan a multi-agent team from one goal"
-description: "Turn one overall goal into a gated plan: check what is missing first, then split it into named agents with roles, task briefs and handoffs."
+title: "群流"
+description: "群流. Use only when the user says 群流. Turn one overall goal into a gated plan: check what is missing first, then split it into named agents with roles, task briefs and handoffs."
 category: "Work and knowledge"
-include_in_prompt: true
+include_in_prompt: false

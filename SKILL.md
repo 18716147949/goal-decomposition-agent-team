@@ -1,8 +1,16 @@
-# Plan a multi-agent team from one goal
+# 群流
+
+## Invocation
+
+- Use this skill only when the user says 群流 in the same message as the goal.
+
+- Do not use this skill when the user gives a goal without saying 群流, even when the goal has several parts.
+
+- Treat 群流 plus a goal as the trigger, and treat a goal alone as a normal request.
 
 ## When to use this skill
 
-- Use this skill when the user gives one overall goal and wants it split across several agents instead of doing it in a single chat.
+- Use this skill when the user says 群流 and gives one overall goal to split across several agents instead of doing it in a single chat.
 
 - Use it for goals that have more than one clear part, such as research plus shortlist plus draft, or search plus check plus book.
 

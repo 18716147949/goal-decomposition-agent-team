@@ -8,26 +8,52 @@ v2.1.0 的变化是**去旅行化**：把正文里所有把技能钉死在出行
 
 | 项 | 值 |
 |---|---|
-| 上游仓库 | https://github.com/18716147949/goal-decomposition-agent-team |
-| 最后一次对齐的上游 commit | `a15421d`（2026-11-27 20:39 +08） |
+| 仓库（已承载本地版本） | https://github.com/18716147949/goal-decomposition-agent-team |
+| 承载 v2.1.1 的 commit | `eb4c2a2`（2026-11-27 22:01 +08） |
+| 最后一个仅属于上游的 commit | `a15421d`（2026-11-27 20:39 +08） |
 | 安装位置 | `~/.workbuddy/skills/goal-decomposition-agent-team`（用户级） |
-| 本地版本 | 2.0.0（2026-11-27 21:48） |
-| 上游 SKILL.md | 201 行 |
-| 本地 SKILL.md | 约 100 行（重写，非改写） |
+| 本地版本 | 2.1.1（2026-11-27 22:01） |
+| 本地 SKILL.md | 111 行 / 约 2.2k tokens |
+| 上游 SKILL.md（历史） | 201 行（已被 v2 重写取代） |
 
 ## 为什么改成 fork
 
 v1 的做法是「拉上游 + 打 7 个补丁」，因为差异只有 frontmatter、Muse 调用、死链这几处。v2 改的是结构：加了模式判定（allocate / execute）、研究分级（V0–V3）、检索预算、简报瘦身、四个产物文件、验收表。这些改动渗透在每一节里，补丁式同步已经不可维护，而且旧脚本会直接把重写后的 SKILL.md 覆盖掉。
 
-## 同步方式（只读）
+## 同步方式
+
+**v2.1.1 起本地版本已推回仓库**（commit `eb4c2a2`），仓库不再只是「上游」，它就是权威版本。所以方向反过来了：以前是拉上游，现在是本地改完推上去。
+
+`scripts/sync.py` 保留下来做**只读比对**，用途变成检查本地与仓库是否一致：
 
 ```bash
 cd ~/.workbuddy/skills/goal-decomposition-agent-team
-python scripts/sync.py            # 拉上游到临时目录，打印每个文件的行数差
-python scripts/sync.py --show     # additionally 打印上游 SKILL.md 的标题
+python scripts/sync.py            # 拉仓库到临时目录，打印每个文件的行数差
+python scripts/sync.py --show     # additionally 打印仓库版 SKILL.md 的标题
 ```
 
-脚本不写任何文件。看到上游有新东西，人工判断要不要移植，移植后重跑验证。
+脚本不写任何文件。行数差为 0 说明本地与仓库同步；有差说明本地改过但没推，或者换了机器从仓库拉了新版本。
+
+## 推送（本地改完之后）
+
+```bash
+cd /tmp && rm -rf gdat-push && git clone https://github.com/18716147949/goal-decomposition-agent-team.git gdat-push
+cd gdat-push
+git config user.name "18716147949"
+git config user.email "166977473+18716147949@users.noreply.github.com"
+find . -mindepth 1 -maxdepth 1 -not -name ".git" -exec rm -rf {} +
+cd ~/.workbuddy/skills/goal-decomposition-agent-team && tar -cf - --exclude="__pycache__" . | (cd /tmp/gdat-push && tar -xf -)
+cd /tmp/gdat-push && git add -A && git commit -m "..." && git push origin main
+```
+
+全量替换而不是增量 patch，因为本地是重写版，逐文件 diff 没有意义。推之前必须 `python evals/check.py evals/out` 全 PASS。
+
+推完做一次端到端验证（全新克隆再跑一遍），这是唯一能证明「仓库里的东西真能跑」的方式：
+
+```bash
+cd /tmp && rm -rf gdat-verify && git clone https://github.com/18716147949/goal-decomposition-agent-team.git gdat-verify
+cd gdat-verify && python evals/check.py evals/out
+```
 
 ## 本地相对上游的结构变化
 
@@ -103,3 +129,4 @@ cp -r ~/.workbuddy/.skill-backups/goal-decomposition-agent-team-20261127-214818-
 4. **跨族重放**：用一单非旅行的目标（例如「给后台加订单导出」）跑一遍，确认能判出 `build` 族、按阶段切出四个 agent、验收表带上 build 追加项。判不出族或切法仍在用「机票住宿」措辞，视为未完成泛化。
 5. 跑 `python scripts/sync.py` 确认只读不写。
 6. `python evals/check.py evals/out` 必须 8/8 PASS；低于 8 即为退化，先修再改别的。
+7. 仓库对齐：`git ls-remote origin -h refs/heads/main` 的 SHA 应等于最近一次推送的 commit；本地与仓库文件数应一致（当前 36 个，不含 `.git`）。
